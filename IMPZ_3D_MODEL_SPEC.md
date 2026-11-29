@@ -176,9 +176,12 @@ Positions match the glb body to within 1e-3, so weights transfer 1:1. The feet t
 ### 9.3 Make a new trait (checklist)
 1. Model it around the rest-pose body, using the slot anchors in §6 and the bounds in §2. Keep it inside or just outside the skin (offset 2–5 mm). Don't block the eyes unless it's eyewear.
 2. Triangulated or quads are both fine. Use 1k–9k tris, smooth shading, one UV map, a 1000×1000 atlas, Principled BSDF with base + ORM + normal maps, roughness 0.4–0.6 unless metal or glass.
-3. Name the object after the trait (`trait_<slot>_<name>`), apply all transforms (location 0, rotation 0, scale 1), origin at the world origin.
-4. Skinning: rigid head items get 100% `neck_02`. Clothing copies body weights (Data Transfer as in §9.2 from the rigged body), ≤4 influences. Back items get `spine_05`; held items get `hand_*`. Parent to `Scene` with an Armature modifier.
-5. Export glTF (.glb), +Y up, with textures embedded, custom normals and skinning included.
+3. **Naming and storage (user rule):** every trait is named `<traittype>_<traitname>`, lowercase, with spaces turned into `_` (e.g. `head_cap`, `eyes_3d_glasses`, `back_angel_wings`). The object, mesh, `.blend` and `.glb` all use that name. Apply all transforms (location 0, rotation 0, scale 1), origin at the world origin.
+   - `Traits/<TraitType>/<name>.blend` and `<name>.glb`: the trait alone, standalone, at its worn position, textures packed or embedded, with no rig and no modifiers. Trait-type folders: `Head`, `Eyes`, `Clothing`, `Back`, `Body`.
+   - `Traits/<TraitType>/source/<name>/`: `build_<name>.py`, its texture PNGs, and `<name>_on_imp.blend` (a preview on the rigged imp, with camera). Open it with `Traits/view_in_blender.py`.
+   - Done example: `Traits/Head/head_cap.*`.
+4. Skinning: the standalone file keeps the vertex group (rigid head items get 100% `neck_02`). To wear a trait, parent it to `imp_rig` and add an Armature modifier. Clothing copies body weights (Data Transfer as in §9.2 from the rigged body), ≤4 influences. Back items get `spine_05`; held items get `hand_*`.
+5. Export glTF (.glb), +Y up, with textures embedded and custom normals included.
 6. Check it in a test pose from §8 (arm raise, head turn ±30°) for clipping.
 
 ## 10. Prompt template (for generating a trait)
